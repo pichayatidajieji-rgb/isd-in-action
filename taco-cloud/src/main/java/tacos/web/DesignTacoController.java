@@ -1,5 +1,6 @@
 package tacos.web;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,19 +21,25 @@ import tacos.Ingredient;
 import tacos.Ingredient.Type;
 import tacos.TacoOrder;
 import tacos.Taco;
+import tacos.User;
 import tacos.data.IngredientRepository;
+import tacos.data.UserRepository;
 
-@Slf4j
 @Controller
 @RequestMapping("/design")
 @SessionAttributes("tacoOrder")
+@Slf4j
 public class DesignTacoController {
 
   private final IngredientRepository ingredientRepo;
 
+  private UserRepository userRepo;
+
   public DesignTacoController(
-        IngredientRepository ingredientRepo) {
+        IngredientRepository ingredientRepo,
+        UserRepository userRepo) {
     this.ingredientRepo = ingredientRepo;
+    this.userRepo = userRepo;
   }
 
   @ModelAttribute
@@ -42,7 +49,7 @@ public class DesignTacoController {
 
     Type[] types = Ingredient.Type.values();
     for (Type type : types) {
-      model.addAttribute(type.name().toLowerCase(),
+      model.addAttribute(type.toString().toLowerCase(),
           filterByType(ingredients, type));
     }
   }
@@ -55,6 +62,13 @@ public class DesignTacoController {
   @ModelAttribute(name = "taco")
   public Taco taco() {
     return new Taco();
+  }
+
+  @ModelAttribute(name = "user")
+  public User user(Principal principal) {
+	    String username = principal.getName();
+	    User user = userRepo.findByUsername(username);
+	    return user;
   }
 
   @GetMapping

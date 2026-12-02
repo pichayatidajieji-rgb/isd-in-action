@@ -10,7 +10,11 @@
     <h1>Design your taco!</h1>
     <img th:src="@{/images/TacoCloud.png}"/>
 
-    <form method="POST" th:object="${taco}">
+    <form method="POST" th:action="@{/logout}" id="logoutForm">
+        <input type="submit" value="Logout" />
+    </form>
+
+    <form th:method="POST" th:object="${taco}" th:action="@{/design}" id="tacoForm">
 
     <span class="validationError"
           th:if="${#fields.hasErrors('ingredients')}"
@@ -23,11 +27,7 @@
         <input th:field="*{ingredients}" type="checkbox"
                th:value="${ingredient.id}"/>
         <span th:text="${ingredient.name}">INGREDIENT</span>
-<<<<<<< HEAD
-        (<span th:text="'$' +${ingredient.price}"></span>)<br/>
-=======
         (<span th:text="'$' + ${ingredient.price}">$0.00</span>)<br/>
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
       </div>
       </div>
 
@@ -37,11 +37,7 @@
         <input th:field="*{ingredients}" type="checkbox"
                th:value="${ingredient.id}"/>
         <span th:text="${ingredient.name}">INGREDIENT</span>
-<<<<<<< HEAD
-        (<span th:text="'$' +${ingredient.price}"></span>)<br/>
-=======
         (<span th:text="'$' + ${ingredient.price}">$0.00</span>)<br/>
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
       </div>
       </div>
 
@@ -51,11 +47,7 @@
         <input th:field="*{ingredients}" type="checkbox"
                th:value="${ingredient.id}"/>
         <span th:text="${ingredient.name}">INGREDIENT</span>
-<<<<<<< HEAD
-        (<span th:text="'$' +${ingredient.price}"></span>)<br/>
-=======
         (<span th:text="'$' + ${ingredient.price}">$0.00</span>)<br/>
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
       </div>
       </div>
 
@@ -65,11 +57,7 @@
         <input th:field="*{ingredients}" type="checkbox"
                th:value="${ingredient.id}"/>
         <span th:text="${ingredient.name}">INGREDIENT</span>
-<<<<<<< HEAD
-        (<span th:text="'$' +${ingredient.price}"></span>)<br/>
-=======
         (<span th:text="'$' + ${ingredient.price}">$0.00</span>)<br/>
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
       </div>
       </div>
 
@@ -79,11 +67,7 @@
         <input th:field="*{ingredients}" type="checkbox"
                th:value="${ingredient.id}"/>
         <span th:text="${ingredient.name}">INGREDIENT</span>
-<<<<<<< HEAD
-        (<span th:text="'$' +${ingredient.price}"></span>)<br/>
-=======
         (<span th:text="'$' + ${ingredient.price}">$0.00</span>)<br/>
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
       </div>
       </div>
 
@@ -93,11 +77,7 @@
         <input th:field="*{ingredients}" type="checkbox"
                th:value="${ingredient.id}"/>
         <span th:text="${ingredient.name}">INGREDIENT</span>
-<<<<<<< HEAD
-        (<span th:text="'$' +${ingredient.price}"></span>)<br/>
-=======
         (<span th:text="'$' + ${ingredient.price}">$0.00</span>)<br/>
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
       </div>
       </div>
 

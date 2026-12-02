@@ -11,35 +11,6 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import lombok.extern.slf4j.Slf4j;
 import tacos.TacoOrder;
 
-<<<<<<< HEAD
-@Slf4j 
-@Controller 
-@RequestMapping("/cart")
-@SessionAttributes("tacoOrder")
-public class CartController {
-    
-    @ModelAttribute(name = "tacoOrder")
-    public TacoOrder order(){
-        return new TacoOrder();
-    }
-
-    @GetMapping
-    public String showCart(@ModelAttribute("tacoOrder") TacoOrder tacoOrder){
-        log.info("Viewing cart with {} tacos", tacoOrder.getTacos().size());
-        return "cart";
-    }
-
-    @PostMapping("/remove")
-    public String removeTaco(
-        @RequestParam("index") int index,
-    @ModelAttribute("tacoOrder") TacoOrder tacoOrder) {
-      tacoOrder.removeTaco(index);
-      log.info("Removed taco at index {}. Remaining: {}", index, tacoOrder.getTacos().size());
-      return "redirect:/cart";
-    }
-}
-
-=======
 @Slf4j
 @Controller
 @RequestMapping("/cart")
@@ -66,4 +37,3 @@ public class CartController {
     return "redirect:/cart";
   }
 }
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
