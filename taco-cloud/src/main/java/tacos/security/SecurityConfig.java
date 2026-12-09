@@ -16,12 +16,12 @@ import tacos.data.UserRepository;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-  
+
   @Bean
   public PasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
   }
-  
+
   @Bean
   public UserDetailsService userDetailsService(UserRepository userRepo) {
     return username -> {
@@ -29,27 +29,30 @@ public class SecurityConfig {
       if (user != null) {
         return user;
       }
-      throw new UsernameNotFoundException(
-                      "User '" + username + "' not found");
+      throw new UsernameNotFoundException("User '" + username + "' not found");
     };
   }
-  
+
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     return http
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("/design", "/cart/**", "/orders/**").hasRole("USER")
-            .anyRequest().permitAll())
+            .anyRequest().permitAll()
+        )
         .formLogin(form -> form
             .loginPage("/login")
-            .defaultSuccessUrl("/design", true))
+            .defaultSuccessUrl("/design", true)
+        )
         .logout(logout -> logout
-            .logoutSuccessUrl("/"))
+            .logoutSuccessUrl("/")
+        )
         .csrf(csrf -> csrf
-            .ignoringRequestMatchers("/h2-console/**"))
+            .ignoringRequestMatchers("/h2-console/**")
+        )
         .headers(headers -> headers
-            .frameOptions(frame -> frame.sameOrigin()))
+            .frameOptions(frame -> frame.sameOrigin())
+        )
         .build();
   }
-  
 }

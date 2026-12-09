@@ -11,7 +11,7 @@
     <img th:src="@{/images/TacoCloud.png}"/>
 
     <form method="POST" th:action="@{/logout}" id="logoutForm">
-        <input type="submit" value="Logout" />
+      <input type="submit" value="Logout"/>
     </form>
 
     <form th:method="POST" th:object="${taco}" th:action="@{/design}" id="tacoForm">
