@@ -3,20 +3,17 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <groupId>sia</groupId>
+    <artifactId>taco-cloud-parent</artifactId>
+    <version>0.0.7-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.2.0</version>
         <relativePath/>
     </parent>
-
-    <groupId>tacos</groupId>
-    <artifactId>taco-cloud-parent</artifactId>
-    <version>0.0.7-SNAPSHOT</version>
-    <packaging>pom</packaging>
-    <name>Taco Cloud Parent</name>
-    <description>Parent POM for Taco Cloud Multi-Module Project (Ch07)</description>
-
 
     <properties>
         <java.version>25</java.version>
@@ -25,57 +22,15 @@
     </properties>
 
     <modules>
-        <!-- <module>tacocloud-domain</module> -->
-        <!-- <module>tacocloud-data</module> -->
-        <!-- <module>tacocloud-security</module> -->
-        <!-- <module>tacocloud-web</module> -->
-        <!-- <module>tacocloud-api</module> -->
-        <!-- <module>tacocloud-restclient</module> -->
-        <!-- <module>tacocloud</module> -->
+        <module>tacocloud</module>
+        <module>tacocloud-api</module>
+        <module>tacocloud-data</module>
+        <module>tacocloud-domain</module>
+        <module>tacocloud-restclient</module>
+        <module>tacocloud-security</module>
+        <module>tacocloud-web</module>
+        <module>tacocloud-ui</module>
     </modules>
-
-    <dependencyManagement>
-        <dependencies>
-        <dependency>
-            <groupId>tacos</groupId>
-            <artifactId>tacocloud-domain</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>tacos</groupId>
-            <artifactId>tacocloud-data</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>tacos</groupId>
-            <artifactId>tacocloud-security</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>tacos</groupId>
-            <artifactId>tacocloud-web</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>tacos</groupId>
-            <artifactId>tacocloud-api</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        </dependencies>
-    </dependencyManagement>
-
-    <dependencies>
-        <dependency>
-        <groupId>org.projectlombok</groupId>
-        <artifactId>lombok</artifactId>
-        <optional>true</optional>
-        </dependency>
-        <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-test</artifactId>
-        <scope>test</scope>
-        </dependency>
-    </dependencies>
 
     <build>
         <plugins>
